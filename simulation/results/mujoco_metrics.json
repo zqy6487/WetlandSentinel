@@ -1,0 +1,56 @@
+{
+  "no_obstacle": {
+    "original": {
+      "reached": true,
+      "time_s": 6.765000000000001,
+      "final_x": 3.0016385069118057,
+      "max_dev_cm": 0.0,
+      "d_rel_pct": 0.0,
+      "roll_rms_deg": 0.0
+    },
+    "fixed": {
+      "reached": true,
+      "time_s": 12.315,
+      "final_x": 3.0009212737912065,
+      "max_dev_cm": 0.0,
+      "d_rel_pct": 0.0,
+      "roll_rms_deg": 0.0
+    }
+  },
+  "stones": {
+    "original": {
+      "reached": true,
+      "time_s": 13.105,
+      "final_x": 3.0004129828261012,
+      "max_dev_cm": 292.8169670314141,
+      "d_rel_pct": 97.60565567713803,
+      "roll_rms_deg": 55.06302924538985
+    },
+    "fixed": {
+      "reached": true,
+      "time_s": 12.905000000000001,
+      "final_x": 3.0000420949329625,
+      "max_dev_cm": 62.624864880073005,
+      "d_rel_pct": 20.874954960024336,
+      "roll_rms_deg": 14.095725558506587
+    }
+  },
+  "vegetation": {
+    "original": {
+      "reached": true,
+      "time_s": 7.375,
+      "final_x": 3.001015796574467,
+      "max_dev_cm": 22.127137860827585,
+      "d_rel_pct": 7.375712620275862,
+      "roll_rms_deg": 39.75108866309047
+    },
+    "fixed": {
+      "reached": true,
+      "time_s": 12.67,
+      "final_x": 3.0007097480582985,
+      "max_dev_cm": 20.881056379200643,
+      "d_rel_pct": 6.960352126400214,
+      "roll_rms_deg": 6.0187611884616325
+    }
+  }
+}
