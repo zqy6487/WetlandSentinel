@@ -1,19 +1,35 @@
 """sil.py — 编译并加载 WetlandControl.h 的 SIL 动态库（固件控制代码原样运行）"""
 import ctypes
 import os
+import shutil
 import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM_ROOT = os.path.dirname(HERE)
 SRC = os.path.join(SIM_ROOT, "sil", "sil_api.cpp")
 HDR = os.path.join(SIM_ROOT, "..", "firmware", "ESP32主控代码", "NEW_BALL_MAX_8.30.1", "WetlandControl.h")
-LIB = os.path.join(SIM_ROOT, "sil", "libwetland_sil.so")
+_EXT = ".dll" if os.name == "nt" else ".so"
+LIB = os.path.join(SIM_ROOT, "sil", f"libwetland_sil{_EXT}")
 
 
 def build(force=False):
     newest = max(os.path.getmtime(SRC), os.path.getmtime(HDR))
     if force or not os.path.exists(LIB) or os.path.getmtime(LIB) < newest:
-        cmd = ["g++", "-O2", "-std=c++11", "-Wall", "-Wextra", "-shared", "-fPIC", SRC, "-o", LIB]
+        if shutil.which("g++"):
+            cmd = ["g++", "-O2", "-std=c++11", "-Wall", "-Wextra", "-shared"]
+            if os.name == "nt":
+                cmd += ["-Wl,--export-all-symbols"]
+            else:
+                cmd += ["-fPIC"]
+            cmd += [SRC, "-o", LIB]
+        else:
+            cmd = [sys.executable, "-m", "ziglang", "c++", "-O2", "-std=c++11", "-Wall", "-Wextra", "-shared"]
+            if os.name == "nt":
+                cmd += ["-Wl,--export-all-symbols"]
+            else:
+                cmd += ["-fPIC"]
+            cmd += [SRC, "-o", LIB]
         subprocess.check_call(cmd)
     return LIB
 
